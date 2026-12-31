@@ -29,7 +29,7 @@ jobs:
         with:
           terraform_version: 1.9.8
       - name: Sign in with the PR identity
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_PR_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -176,7 +176,7 @@ jobs:
             echo "${delimiter}"
           } >> "${GITHUB_OUTPUT}"
       - name: Update ${{ inputs.environment }} plan comment
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: terraform-plan-${{ inputs.environment }}
           message: ${{ steps.message.outputs.body }}
